@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRM Faculty Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ink-navy': '#0B1530',
+            'ink-elevated': '#122147',
+            'primary': '#1F4FD8',
+            'amber': '#F5B323',
+            'amber-tint': '#FFF4D6',
+            'amber-text': '#7C5800',
+            'amber-border': '#F5D076',
+            'surface': '#F6F7FB',
+            'card-white': '#FFFFFF',
+            'text-primary': '#0E1220',
+            'text-secondary': '#5B6476',
+            'border': '#E4E7F0',
+            'success': '#12833C',
+            'surface-muted': '#EEF0F6',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @keyframes driftLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes driftRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .animate-drift-left {
+      animation: driftLeft 32s linear infinite;
+    }
+    .animate-drift-right {
+      animation: driftRight 36s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-drift-left, .animate-drift-right { animation: none; }
+    }
+    .wall-mask {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%), linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%), linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      mask-composite: intersect;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-ink-navy text-white font-sans antialiased flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="w-full border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <a href="landing_onboarding.html" class="inline-flex items-center gap-2.5 text-white font-semibold text-base tracking-tight rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-ink-navy">
+        <span class="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+        </span>
+        <span>SRM Faculty Finder</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2">
+        <a href="find_faculty_editorial_carousel.html" class="min-h-[44px] px-3.5 inline-flex items-center rounded-lg text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">Directory</a>
+        <a href="find_faculty_editorial_carousel.html#saved" class="min-h-[44px] px-3.5 inline-flex items-center rounded-lg text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">Saved</a>
+        <a href="find_faculty_editorial_carousel.html#buildings" class="hidden sm:inline-flex min-h-[44px] px-3.5 items-center rounded-lg text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">Buildings</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Asymmetric Split Hero -->
+  <main class="flex-1 flex items-center">
+    <div class="max-w-6xl mx-auto w-full px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-12 items-center">
+
+      <!-- Left: Headline, Copy & Quick Search -->
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <div class="flex flex-col gap-4">
+          <span class="text-sm font-medium text-amber">SRM Institute of Science and Technology</span>
+          <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.12] text-white text-balance">
+            Find any faculty cabin before you start walking
+          </h1>
+          <p class="text-base leading-relaxed text-white/75 max-w-lg">
+            Look up exact building, floor, cabin number, and office hours across Tech Park, UB Block, Tech Park 2, and Biotech Block.
+          </p>
+        </div>
+
+        <!-- Quick Search Form -> Directory -->
+        <form id="hero-search-form" class="flex flex-col sm:flex-row gap-3 max-w-lg" role="search">
+          <label for="hero-search-input" class="sr-only">Search faculty, department, or cabin</label>
+          <div class="relative flex-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="hero-search-input" type="search" placeholder="Name, department, or cabin" class="w-full min-h-[48px] pl-10 pr-4 rounded-xl bg-ink-elevated border border-white/15 text-sm text-white placeholder:text-white/50 focus:border-amber focus:ring-2 focus:ring-amber/30 focus:outline-none transition-colors">
+          </div>
+          <button type="submit" class="min-h-[48px] px-6 rounded-xl bg-white text-ink-navy font-semibold text-sm inline-flex items-center justify-center gap-2 hover:bg-white/90 active:scale-[0.99] transition-[background-color,transform] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-ink-navy">
+            <span>Find cabin</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <!-- Direct Department Shortcuts -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs text-white/55 mr-1">Departments:</span>
+          <a href="find_faculty_editorial_carousel.html?dept=CINTEL" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-xs font-medium text-white/85 hover:bg-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">CINTEL</a>
+          <a href="find_faculty_editorial_carousel.html?dept=CTECH" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-xs font-medium text-white/85 hover:bg-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">CTECH</a>
+          <a href="find_faculty_editorial_carousel.html?dept=NWC" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-xs font-medium text-white/85 hover:bg-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">NWC</a>
+          <a href="find_faculty_editorial_carousel.html?dept=DSBS" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-xs font-medium text-white/85 hover:bg-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">DSBS</a>
+        </div>
+      </div>
+
+      <!-- Right: Floating Department & Faculty Wall -->
+      <div class="lg:col-span-6 overflow-hidden">
+        <section aria-label="SRM departments and faculty showcase" class="relative w-full overflow-hidden py-4 wall-mask">
+          <div class="flex flex-col gap-3">
+
+            <!-- Row 1: Drifts Left -->
+            <div class="flex w-max gap-3 animate-drift-left">
+              <div class="flex gap-3 shrink-0">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-ink-navy"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1">SRM IST</span>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB46TPs_TKHUqvwb6cUKU8dQ7d8QNkXaBpQkN-ocU8Wyhwmgn1I2PbNDP7hYseIvSihr8hS9SeSQRghPrgaVFM7io7rza8LX0ytBspdH81RI1iEyYcoHWJol8ghk9bn4be5-H2_cWIOvpQBGQvrxIrO4fLTsJwRKfQJz19svRvBIcMfpINC6AHnfx_cNXWllo6NPfy8HWePafmGbgGwLTpCiTkiBSSnTusjHW6ditwTT0pczweUat_A" alt="SRM Faculty Member" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1.5">CINTEL</span>
+                </div>
+                <div class="w-24 h-24 rounded-2xl bg-primary flex flex-col items-center justify-center p-2 relative shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber absolute top-2.5 right-2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUnb47sBHX4xw2O1QeA_Ex93icpE1GOm5sf0jz0PyLbkiOA7yNS1bn28lrd4czolLihS4E-R-ur3ogUUdmzwYuWOhh3cWxmukjWGKs5birMQlxbjsSAsKVyeM6pL7CzK_HymVVskfexMBIYvdkCOAGDrVU5C5YKH2-RyTwGnTI0HRUVHjCQRrTGJ76KI57kofXB20qBM76ImiyUV-7hCoXABuefBb5xu-lyKJktd63YCz8XP_-kLrG" alt="SRM Faculty Member" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+              </div>
+              <div class="flex gap-3 shrink-0" aria-hidden="true">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-ink-navy"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1">SRM IST</span>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB46TPs_TKHUqvwb6cUKU8dQ7d8QNkXaBpQkN-ocU8Wyhwmgn1I2PbNDP7hYseIvSihr8hS9SeSQRghPrgaVFM7io7rza8LX0ytBspdH81RI1iEyYcoHWJol8ghk9bn4be5-H2_cWIOvpQBGQvrxIrO4fLTsJwRKfQJz19svRvBIcMfpINC6AHnfx_cNXWllo6NPfy8HWePafmGbgGwLTpCiTkiBSSnTusjHW6ditwTT0pczweUat_A" alt="" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1.5">CINTEL</span>
+                </div>
+                <div class="w-24 h-24 rounded-2xl bg-primary flex flex-col items-center justify-center p-2 relative shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber absolute top-2.5 right-2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUnb47sBHX4xw2O1QeA_Ex93icpE1GOm5sf0jz0PyLbkiOA7yNS1bn28lrd4czolLihS4E-R-ur3ogUUdmzwYuWOhh3cWxmukjWGKs5birMQlxbjsSAsKVyeM6pL7CzK_HymVVskfexMBIYvdkCOAGDrVU5C5YKH2-RyTwGnTI0HRUVHjCQRrTGJ76KI57kofXB20qBM76ImiyUV-7hCoXABuefBb5xu-lyKJktd63YCz8XP_-kLrG" alt="" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+              </div>
+            </div>
+
+            <!-- Row 2: Staggered, Drifts Right -->
+            <div class="flex w-max gap-3 animate-drift-right -ml-12">
+              <div class="flex gap-3 shrink-0">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-ink-navy"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1.5">CTECH</span>
+                </div>
+                <div class="w-24 h-24 rounded-2xl bg-white/15 border border-white/20 flex flex-col items-center justify-center p-2 shrink-0">
+                  <span class="text-xl font-semibold text-white tabular-nums">+300</span>
+                  <span class="text-xs text-white/80">Faculty</span>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3hL9Q3GSuYXx4Lx2v_1INq0refqN8ttGQ3QAhlPpKAMOG48XLyzwLgmdt9FdwOGDuICd08d7m6ERvnudnoY_IkPDvs1DNYO4v1d331GkGgS7zbmWbGl5oTUv7SWrzSpzi0nAteYIB21ZQinb8Ww2D4k4mlmdEHAvkyXv6mJVNTgIdaDHtnl3CIqa6TCrumInQlJQ0-egaCzFTk_3xGx0dOzrJL5SuI45-mMZeWIWpdSsbHeoL" alt="SRM Faculty Member" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1.5">NWC</span>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnZZFlTCeB9BiaZXJW_mVzobMhUtuBbOj7xzsPXjosL4DYAqaLcs7tGd5OiWM_va08uqOw2_zwZ8HxnpB5c7eZ8b3h-9DaD6xHQFXZ-hh5ZjmKvcFYI10bnBJ4YJ_-xOrXdVzWd5fg8OIGKZjBIs_FNH_o7hRlzIlWgah1d10IuwGVoEWhWOSUEdYeUMWjI_V89nzHu53ebYL-1FdT1FGIT-hx1iT0XWZJL7wG_nHciL1gymyOxpwd" alt="SRM Faculty Member" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+              </div>
+              <div class="flex gap-3 shrink-0" aria-hidden="true">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-ink-navy"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1.5">CTECH</span>
+                </div>
+                <div class="w-24 h-24 rounded-2xl bg-white/15 border border-white/20 flex flex-col items-center justify-center p-2 shrink-0">
+                  <span class="text-xl font-semibold text-white tabular-nums">+300</span>
+                  <span class="text-xs text-white/80">Faculty</span>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3hL9Q3GSuYXx4Lx2v_1INq0refqN8ttGQ3QAhlPpKAMOG48XLyzwLgmdt9FdwOGDuICd08d7m6ERvnudnoY_IkPDvs1DNYO4v1d331GkGgS7zbmWbGl5oTUv7SWrzSpzi0nAteYIB21ZQinb8Ww2D4k4mlmdEHAvkyXv6mJVNTgIdaDHtnl3CIqa6TCrumInQlJQ0-egaCzFTk_3xGx0dOzrJL5SuI45-mMZeWIWpdSsbHeoL" alt="" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1.5">NWC</span>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnZZFlTCeB9BiaZXJW_mVzobMhUtuBbOj7xzsPXjosL4DYAqaLcs7tGd5OiWM_va08uqOw2_zwZ8HxnpB5c7eZ8b3h-9DaD6xHQFXZ-hh5ZjmKvcFYI10bnBJ4YJ_-xOrXdVzWd5fg8OIGKZjBIs_FNH_o7hRlzIlWgah1d10IuwGVoEWhWOSUEdYeUMWjI_V89nzHu53ebYL-1FdT1FGIT-hx1iT0XWZJL7wG_nHciL1gymyOxpwd" alt="" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+              </div>
+            </div>
+
+            <!-- Row 3: Drifts Left -->
+            <div class="flex w-max gap-3 animate-drift-left">
+              <div class="flex gap-3 shrink-0">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1.5">DSBS</span>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrABxcmmc3P2vSRO--cXdjfrJxpxDSiIy6XeAqM8JAmGYlZij_Kzoz92pPeMOCtYKTunTKpiCXS1amXNIpmFsOADdzJ3OwMx7HRFfW7T98VcZLfXeNX7EjmIXyZSkninNAMOVsXs1S8iIHGLHNQS-l7zklp7Pi0VlOZU-hwmZtfSP_m13G57CD8m6McCLmkk3ty3UpWrsfDEgaRUh40ehjRxDPrdzjoBX-9nfFxkBAl13i54aECEPqA" alt="SRM Faculty Member" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-ink-navy"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1.5">AERO</span>
+                </div>
+                <div class="w-24 h-24 rounded-2xl bg-primary flex flex-col items-center justify-center p-2 relative shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber absolute top-2.5 right-2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2T4aEiIFkFoeUTGHWcFCUqZ16crA2UORmm54bdEPAijov3rgoPn6ZUpsnS-COR4g20lsXFXCA4BGq3_JrrcIb-DTCxQpN1Jgn9WomAOsSrb8tpn7qUikFy9Ux4w6xYVapf80lRxTPXpwDeEh35UtLmRDewp4zMUUy36JfsBiJV-OME_gTtjeNsfxxFAdlBeNAu6g481AXwT_MJNrW7hd0CecbWtgnW9pxLSonlJve3hqH4EXX-Q" alt="SRM Faculty Member" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+              </div>
+              <div class="flex gap-3 shrink-0" aria-hidden="true">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1.5">DSBS</span>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrABxcmmc3P2vSRO--cXdjfrJxpxDSiIy6XeAqM8JAmGYlZij_Kzoz92pPeMOCtYKTunTKpiCXS1amXNIpmFsOADdzJ3OwMx7HRFfW7T98VcZLfXeNX7EjmIXyZSkninNAMOVsXs1S8iIHGLHNQS-l7zklp7Pi0VlOZU-hwmZtfSP_m13G57CD8m6McCLmkk3ty3UpWrsfDEgaRUh40ehjRxDPrdzjoBX-9nfFxkBAl13i54aECEPqA" alt="" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+                <div class="w-24 h-24 rounded-2xl bg-card-white flex flex-col items-center justify-center p-2 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-ink-navy"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                  <span class="text-xs font-semibold text-ink-navy mt-1.5">AERO</span>
+                </div>
+                <div class="w-24 h-24 rounded-2xl bg-primary flex flex-col items-center justify-center p-2 relative shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber absolute top-2.5 right-2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2T4aEiIFkFoeUTGHWcFCUqZ16crA2UORmm54bdEPAijov3rgoPn6ZUpsnS-COR4g20lsXFXCA4BGq3_JrrcIb-DTCxQpN1Jgn9WomAOsSrb8tpn7qUikFy9Ux4w6xYVapf80lRxTPXpwDeEh35UtLmRDewp4zMUUy36JfsBiJV-OME_gTtjeNsfxxFAdlBeNAu6g481AXwT_MJNrW7hd0CecbWtgnW9pxLSonlJve3hqH4EXX-Q" alt="" class="w-24 h-24 rounded-2xl object-cover shrink-0">
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('hero-search-form');
+      var input = document.getElementById('hero-search-input');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = (input.value || '').trim();
+        window.location.href = q
+          ? 'find_faculty_editorial_carousel.html?q=' + encodeURIComponent(q)
+          : 'find_faculty_editorial_carousel.html';
+      });
+    })();
+  </script>
+</body>
+</html>

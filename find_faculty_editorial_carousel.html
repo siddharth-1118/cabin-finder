@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directory — SRM Faculty Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ink-navy': '#0B1530',
+            'primary': '#1F4FD8',
+            'amber': '#F5B323',
+            'amber-tint': '#FFF4D6',
+            'amber-text': '#7C5800',
+            'amber-border': '#F5D076',
+            'surface': '#F6F7FB',
+            'card-white': '#FFFFFF',
+            'text-primary': '#0E1220',
+            'text-secondary': '#5B6476',
+            'border': '#E4E7F0',
+            'success': '#12833C',
+            'surface-muted': '#EEF0F6',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-text-primary font-sans antialiased flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-card-white/95 backdrop-blur border-b border-border">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <a href="landing_onboarding.html" class="inline-flex items-center gap-2.5 text-ink-navy font-semibold text-base tracking-tight rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="w-8 h-8 rounded-lg bg-ink-navy text-white flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+        </span>
+        <span>SRM Faculty Finder</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2">
+        <a href="landing_onboarding.html" class="min-h-[44px] px-3.5 inline-flex items-center rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Home</a>
+        <button id="nav-search-btn" type="button" aria-current="page" class="min-h-[44px] px-3.5 inline-flex items-center rounded-lg text-sm font-medium bg-surface-muted text-ink-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Directory</button>
+        <button id="nav-saved-btn" type="button" class="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span>Saved</span>
+          <span id="saved-badge" class="hidden min-w-[20px] h-5 px-1.5 rounded-md bg-amber-tint text-amber-text text-xs font-semibold items-center justify-center tabular-nums">0</span>
+        </button>
+        <button id="nav-buildings-btn" type="button" class="hidden sm:inline-flex min-h-[44px] px-3.5 items-center rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Buildings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full px-6 py-8 flex flex-col gap-8">
+
+    <!-- Page Header & Search -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-text-primary">Faculty directory</h1>
+        <p class="text-sm text-text-secondary mt-1">SRM Institute of Science and Technology</p>
+      </div>
+
+      <form role="search" onsubmit="return false;" class="w-full md:w-96 flex items-center gap-2 h-12 rounded-xl bg-card-white border border-border pl-4 pr-1.5 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-[border-color,box-shadow]">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-text-secondary shrink-0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <label for="faculty-search" class="sr-only">Search faculty, department, or cabin</label>
+        <input id="faculty-search" type="search" placeholder="Name, department, or cabin" class="w-full border-0 bg-transparent p-0 text-sm text-text-primary placeholder:text-text-secondary focus:ring-0">
+        <button id="filter-reset-btn" type="button" aria-label="Reset filters" title="Reset filters" class="hidden min-h-[36px] px-2.5 rounded-lg bg-surface-muted text-text-secondary hover:text-text-primary text-xs font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Clear</button>
+      </form>
+    </section>
+
+    <!-- Department Filter Chips -->
+    <section aria-label="Browse by department" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-medium text-text-secondary">Department</h2>
+        <span id="results-count" class="text-sm text-text-secondary tabular-nums">4 faculty</span>
+      </div>
+      <div id="dept-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-dept="ALL" type="button" class="dept-pill min-h-[40px] px-4 rounded-xl bg-ink-navy text-white text-sm font-medium shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">All</button>
+        <button data-dept="CINTEL" type="button" class="dept-pill min-h-[40px] px-4 rounded-xl bg-card-white text-text-secondary border border-border text-sm font-medium shrink-0 hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">CINTEL</button>
+        <button data-dept="CTECH" type="button" class="dept-pill min-h-[40px] px-4 rounded-xl bg-card-white text-text-secondary border border-border text-sm font-medium shrink-0 hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">CTECH</button>
+        <button data-dept="NWC" type="button" class="dept-pill min-h-[40px] px-4 rounded-xl bg-card-white text-text-secondary border border-border text-sm font-medium shrink-0 hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">NWC</button>
+        <button data-dept="DSBS" type="button" class="dept-pill min-h-[40px] px-4 rounded-xl bg-card-white text-text-secondary border border-border text-sm font-medium shrink-0 hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">DSBS</button>
+      </div>
+    </section>
+
+    <!-- Faculty Grid -->
+    <section aria-label="Faculty cabins">
+      <div id="faculty-carousel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Card 1: Dr. Anitha Krishnan -->
+        <article data-id="anitha-krishnan" data-name="Dr. Anitha Krishnan" data-dept="CINTEL" data-building="Tech Park" data-cabin="804" class="faculty-slide h-[368px] rounded-2xl relative overflow-hidden bg-ink-navy border border-border">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqlTsIvjDWeARCqJAkmkbdrJdFiLmDTmk88RB3yCENwx60Go2RUDZZ83EVj_lzmncYfKSqDy1YsnmLDH2z_8CcvQAzyDTmKSgxc2DX_6QVrbVzp6wVH63mJGFaXbplcrRyxuccHGHRAIoAWtSd8z9XCJfanzEugWf-_wZ0wqxcR-qwW6lgnZoCOYXW2WRMzEur2-vSPB2IyrQgx0Yr0PsCJsrY4d1lso1js58Da5d60thgd8JSoVl7" alt="Dr. Anitha Krishnan" class="w-full h-full object-cover object-top">
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-navy via-ink-navy/45 to-transparent"></div>
+
+          <button type="button" data-save-id="anitha-krishnan" aria-label="Save Dr. Anitha Krishnan" aria-pressed="false" class="save-btn absolute top-3 right-3 w-11 h-11 rounded-xl bg-ink-navy/60 border border-white/20 text-white flex items-center justify-center hover:bg-ink-navy/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+
+          <div class="absolute inset-x-0 bottom-0 p-4 flex flex-col gap-3">
+            <div class="flex flex-col gap-1.5">
+              <div class="inline-flex items-center gap-1.5 rounded-lg bg-amber-tint text-amber-text px-2.5 py-1 w-fit text-xs font-medium tabular-nums">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Tech Park · 8th Floor · Cabin 804</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white leading-tight">Dr. Anitha Krishnan</h3>
+              <p class="text-xs text-white/80">Associate Professor · CINTEL</p>
+            </div>
+
+            <a href="faculty_detail.html?id=anitha-krishnan" class="w-full min-h-[44px] rounded-xl bg-white/15 border border-white/20 pl-4 pr-1.5 flex items-center justify-between text-white text-sm font-medium hover:bg-white/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+              <span>View cabin</span>
+              <span class="w-8 h-8 rounded-lg bg-white text-ink-navy flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: Dr. Ramesh Subramanian -->
+        <article data-id="ramesh-subramanian" data-name="Dr. Ramesh Subramanian" data-dept="CTECH" data-building="UB Block" data-cabin="412" class="faculty-slide h-[368px] rounded-2xl relative overflow-hidden bg-ink-navy border border-border">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBvFChFDyLqmEh2cZqIwUm5_CftGwTzfQ8d83XdnQsTI9orAj321tLHymnOjzJo-lScsSUWfVOd10sk7uToiwHZhzDEiw6F4VxbLAPM4JjHHnVdeABxNBVVYJouxxixtCMdrW23XNsCQgMzJa63sv3uVqo_94BluuRRXcSRVoj1gHGOsCnZFVwI95cHoaRcO_jvYWcHCpo0QuW37tAzFtfOz1Ysv-wcr-r0z3dOCfJgnF0jr140C6y" alt="Dr. Ramesh Subramanian" class="w-full h-full object-cover object-top">
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-navy via-ink-navy/45 to-transparent"></div>
+
+          <button type="button" data-save-id="ramesh-subramanian" aria-label="Save Dr. Ramesh Subramanian" aria-pressed="false" class="save-btn absolute top-3 right-3 w-11 h-11 rounded-xl bg-ink-navy/60 border border-white/20 text-white flex items-center justify-center hover:bg-ink-navy/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+
+          <div class="absolute inset-x-0 bottom-0 p-4 flex flex-col gap-3">
+            <div class="flex flex-col gap-1.5">
+              <div class="inline-flex items-center gap-1.5 rounded-lg bg-amber-tint text-amber-text px-2.5 py-1 w-fit text-xs font-medium tabular-nums">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>UB Block · 4th Floor · Cabin 412</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white leading-tight">Dr. Ramesh S.</h3>
+              <p class="text-xs text-white/80">Professor · CTECH</p>
+            </div>
+
+            <a href="faculty_detail.html?id=ramesh-subramanian" class="w-full min-h-[44px] rounded-xl bg-white/15 border border-white/20 pl-4 pr-1.5 flex items-center justify-between text-white text-sm font-medium hover:bg-white/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+              <span>View cabin</span>
+              <span class="w-8 h-8 rounded-lg bg-white text-ink-navy flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: Dr. Priya Venkatesh -->
+        <article data-id="priya-venkatesh" data-name="Dr. Priya Venkatesh" data-dept="DSBS" data-building="Tech Park 2" data-cabin="209" class="faculty-slide h-[368px] rounded-2xl relative overflow-hidden bg-ink-navy border border-border">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrALCV3zOWC-aSwqY6IdkQh0uxGFXqPxBqwyeuRW1RKG4gyBTBTLxa7eCrbPSL8V0RB1pXY0yL7V0bMxpDyLQ0dt9CgdNEpJYIdjjHyRAzlZBWKmplpan2uriqCFKlpfl2k9A_yc5dr2AlB__OPXVLTPUXLFrwGloZldI0cFhaAujSkclL5LGaGR3HDRHH4e3qf345J-fsodt2SVyD3-mIj1Hf6xb2pS8whRzJdP-wl6oNlVpert" alt="Dr. Priya Venkatesh" class="w-full h-full object-cover object-top">
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-navy via-ink-navy/45 to-transparent"></div>
+
+          <button type="button" data-save-id="priya-venkatesh" aria-label="Save Dr. Priya Venkatesh" aria-pressed="false" class="save-btn absolute top-3 right-3 w-11 h-11 rounded-xl bg-ink-navy/60 border border-white/20 text-white flex items-center justify-center hover:bg-ink-navy/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+
+          <div class="absolute inset-x-0 bottom-0 p-4 flex flex-col gap-3">
+            <div class="flex flex-col gap-1.5">
+              <div class="inline-flex items-center gap-1.5 rounded-lg bg-amber-tint text-amber-text px-2.5 py-1 w-fit text-xs font-medium tabular-nums">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Tech Park 2 · 2nd Floor · Cabin 209</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white leading-tight">Dr. Priya Venkatesh</h3>
+              <p class="text-xs text-white/80">Assistant Professor · DSBS</p>
+            </div>
+
+            <a href="faculty_detail.html?id=priya-venkatesh" class="w-full min-h-[44px] rounded-xl bg-white/15 border border-white/20 pl-4 pr-1.5 flex items-center justify-between text-white text-sm font-medium hover:bg-white/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+              <span>View cabin</span>
+              <span class="w-8 h-8 rounded-lg bg-white text-ink-navy flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 4: Dr. Deepa Sundaram -->
+        <article data-id="deepa-sundaram" data-name="Dr. Deepa Sundaram" data-dept="NWC" data-building="Biotech Block" data-cabin="518" class="faculty-slide h-[368px] rounded-2xl relative overflow-hidden bg-ink-navy border border-border">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdlsJ1eqOP_B-P7oEaH3PYXj7DR0YYqX5OfQl9p8hdZKQjlWOusyHPcftPc30qdwJ_SbLh0ENT-MjoyfJ5GB8e7ATnM-thHoJIrM20ncve1flrVi1IgLMYBn_9_szs9-0WetXwIp1jC72j7nGLmkJnGW6eKMBSmiVUCvhoa8hHtu7FFGG6DYuQp9mJ_hfp4mLMzxbfEJoDX1ccMlsNUcjlNrhn-urGlENpm40HCQ0lVXqutUkTZw" alt="Dr. Deepa Sundaram" class="w-full h-full object-cover object-top">
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-navy via-ink-navy/45 to-transparent"></div>
+
+          <button type="button" data-save-id="deepa-sundaram" aria-label="Save Dr. Deepa Sundaram" aria-pressed="false" class="save-btn absolute top-3 right-3 w-11 h-11 rounded-xl bg-ink-navy/60 border border-white/20 text-white flex items-center justify-center hover:bg-ink-navy/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+
+          <div class="absolute inset-x-0 bottom-0 p-4 flex flex-col gap-3">
+            <div class="flex flex-col gap-1.5">
+              <div class="inline-flex items-center gap-1.5 rounded-lg bg-amber-tint text-amber-text px-2.5 py-1 w-fit text-xs font-medium tabular-nums">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Biotech Block · 5th Floor · Cabin 518</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white leading-tight">Dr. Deepa Sundaram</h3>
+              <p class="text-xs text-white/80">Associate Professor · NWC</p>
+            </div>
+
+            <a href="faculty_detail.html?id=deepa-sundaram" class="w-full min-h-[44px] rounded-xl bg-white/15 border border-white/20 pl-4 pr-1.5 flex items-center justify-between text-white text-sm font-medium hover:bg-white/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+              <span>View cabin</span>
+              <span class="w-8 h-8 rounded-lg bg-white text-ink-navy flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden sm:col-span-2 lg:col-span-4 rounded-2xl bg-card-white border border-border p-10 flex-col items-center justify-center text-center gap-4">
+          <p id="empty-state-msg" class="text-sm text-text-secondary">No matching faculty found</p>
+          <button id="empty-reset-btn" type="button" class="min-h-[44px] rounded-xl bg-ink-navy text-white px-5 text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Show all faculty</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Campus Buildings Filter Strip -->
+    <section id="buildings" aria-label="Browse by building" class="flex flex-col gap-3 pt-2">
+      <h2 class="text-sm font-medium text-text-secondary">Browse by building</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button type="button" data-building-filter="Tech Park" class="building-card text-left rounded-xl bg-card-white border border-border p-4 flex flex-col gap-1 hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="text-sm font-semibold text-text-primary">Tech Park</span>
+          <span class="text-xs text-text-secondary tabular-nums">8th Floor · Cabin 804</span>
+        </button>
+        <button type="button" data-building-filter="UB Block" class="building-card text-left rounded-xl bg-card-white border border-border p-4 flex flex-col gap-1 hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="text-sm font-semibold text-text-primary">UB Block</span>
+          <span class="text-xs text-text-secondary tabular-nums">4th Floor · Cabin 412</span>
+        </button>
+        <button type="button" data-building-filter="Tech Park 2" class="building-card text-left rounded-xl bg-card-white border border-border p-4 flex flex-col gap-1 hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="text-sm font-semibold text-text-primary">Tech Park 2</span>
+          <span class="text-xs text-text-secondary tabular-nums">2nd Floor · Cabin 209</span>
+        </button>
+        <button type="button" data-building-filter="Biotech Block" class="building-card text-left rounded-xl bg-card-white border border-border p-4 flex flex-col gap-1 hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="text-sm font-semibold text-text-primary">Biotech Block</span>
+          <span class="text-xs text-text-secondary tabular-nums">5th Floor · Cabin 518</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="faculty-data.js"></script>
+  <script>
+    (function () {
+      var searchInput = document.getElementById('faculty-search');
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.faculty-slide'));
+      var deptPills = Array.prototype.slice.call(document.querySelectorAll('.dept-pill'));
+      var buildingCards = Array.prototype.slice.call(document.querySelectorAll('.building-card'));
+      var saveButtons = Array.prototype.slice.call(document.querySelectorAll('.save-btn'));
+      var countEl = document.getElementById('results-count');
+      var emptyState = document.getElementById('empty-state');
+      var emptyStateMsg = document.getElementById('empty-state-msg');
+      var emptyResetBtn = document.getElementById('empty-reset-btn');
+      var filterResetBtn = document.getElementById('filter-reset-btn');
+      var navSearchBtn = document.getElementById('nav-search-btn');
+      var navSavedBtn = document.getElementById('nav-saved-btn');
+      var navBuildingsBtn = document.getElementById('nav-buildings-btn');
+      var savedBadge = document.getElementById('saved-badge');
+      var buildingsSection = document.getElementById('buildings');
+
+      var activeDept = 'ALL';
+      var activeBuilding = null;
+      var savedOnly = false;
+
+      function syncSaveButtons() {
+        var savedCount = window.SRMFacultyData ? window.SRMFacultyData.getSavedIds().length : 0;
+        if (savedCount > 0) {
+          savedBadge.textContent = String(savedCount);
+          savedBadge.classList.remove('hidden');
+          savedBadge.classList.add('inline-flex');
+        } else {
+          savedBadge.classList.add('hidden');
+          savedBadge.classList.remove('inline-flex');
+        }
+
+        saveButtons.forEach(function (btn) {
+          var id = btn.getAttribute('data-save-id');
+          var saved = window.SRMFacultyData && window.SRMFacultyData.isSaved(id);
+          var svg = btn.querySelector('svg');
+          btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+          if (saved) {
+            btn.classList.remove('bg-ink-navy/60', 'text-white', 'border-white/20');
+            btn.classList.add('bg-amber', 'text-ink-navy', 'border-amber');
+            if (svg) svg.setAttribute('fill', 'currentColor');
+          } else {
+            btn.classList.remove('bg-amber', 'text-ink-navy', 'border-amber');
+            btn.classList.add('bg-ink-navy/60', 'text-white', 'border-white/20');
+            if (svg) svg.setAttribute('fill', 'none');
+          }
+        });
+      }
+
+      function syncNavState() {
+        [navSearchBtn, navSavedBtn].forEach(function (btn) {
+          btn.classList.remove('bg-surface-muted', 'text-ink-navy');
+          btn.classList.add('text-text-secondary');
+          btn.removeAttribute('aria-current');
+        });
+        var activeBtn = savedOnly ? navSavedBtn : navSearchBtn;
+        activeBtn.classList.remove('text-text-secondary');
+        activeBtn.classList.add('bg-surface-muted', 'text-ink-navy');
+        activeBtn.setAttribute('aria-current', 'page');
+      }
+
+      function syncDeptPills() {
+        deptPills.forEach(function (p) {
+          if (p.getAttribute('data-dept') === activeDept) {
+            p.classList.remove('bg-card-white', 'text-text-secondary', 'border', 'border-border');
+            p.classList.add('bg-ink-navy', 'text-white');
+          } else {
+            p.classList.remove('bg-ink-navy', 'text-white');
+            p.classList.add('bg-card-white', 'text-text-secondary', 'border', 'border-border');
+          }
+        });
+      }
+
+      function syncBuildingCards() {
+        buildingCards.forEach(function (card) {
+          var b = card.getAttribute('data-building-filter');
+          if (activeBuilding === b) {
+            card.classList.remove('bg-card-white', 'border-border');
+            card.classList.add('bg-amber-tint', 'border-amber-border');
+          } else {
+            card.classList.remove('bg-amber-tint', 'border-amber-border');
+            card.classList.add('bg-card-white', 'border-border');
+          }
+        });
+      }
+
+      function filterSlides() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var visible = 0;
+        slides.forEach(function (slide) {
+          var id = slide.getAttribute('data-id') || '';
+          var name = (slide.getAttribute('data-name') || '').toLowerCase();
+          var dept = slide.getAttribute('data-dept') || '';
+          var building = slide.getAttribute('data-building') || '';
+          var cabin = (slide.getAttribute('data-cabin') || '').toLowerCase();
+
+          var matchesDept = activeDept === 'ALL' || dept === activeDept;
+          var matchesBuilding = !activeBuilding || building === activeBuilding;
+          var matchesSaved = !savedOnly || (window.SRMFacultyData && window.SRMFacultyData.isSaved(id));
+          var matchesQuery = !q || name.indexOf(q) !== -1 || dept.toLowerCase().indexOf(q) !== -1 || building.toLowerCase().indexOf(q) !== -1 || cabin.indexOf(q) !== -1;
+
+          if (matchesDept && matchesBuilding && matchesSaved && matchesQuery) {
+            slide.classList.remove('hidden');
+            visible += 1;
+          } else {
+            slide.classList.add('hidden');
+          }
+        });
+
+        if (visible === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+          emptyStateMsg.textContent = savedOnly ? 'No saved faculty yet. Select the bookmark icon on any card.' : 'No matching faculty found';
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+
+        var hasActiveFilter = activeDept !== 'ALL' || activeBuilding !== null || savedOnly || q.length > 0;
+        filterResetBtn.classList.toggle('hidden', !hasActiveFilter);
+        countEl.textContent = visible + (savedOnly ? ' saved' : ' faculty');
+
+        syncNavState();
+        syncDeptPills();
+        syncBuildingCards();
+      }
+
+      function resetAllFilters() {
+        activeDept = 'ALL';
+        activeBuilding = null;
+        savedOnly = false;
+        searchInput.value = '';
+        filterSlides();
+      }
+
+      searchInput.addEventListener('input', filterSlides);
+      filterResetBtn.addEventListener('click', resetAllFilters);
+      emptyResetBtn.addEventListener('click', resetAllFilters);
+
+      deptPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeDept = pill.getAttribute('data-dept');
+          filterSlides();
+        });
+      });
+
+      buildingCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var b = card.getAttribute('data-building-filter');
+          activeBuilding = activeBuilding === b ? null : b;
+          filterSlides();
+        });
+      });
+
+      saveButtons.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var id = btn.getAttribute('data-save-id');
+          if (window.SRMFacultyData) {
+            window.SRMFacultyData.toggleSaved(id);
+          }
+          syncSaveButtons();
+          if (savedOnly) filterSlides();
+        });
+      });
+
+      navSearchBtn.addEventListener('click', function () {
+        resetAllFilters();
+        searchInput.focus();
+      });
+
+      navSavedBtn.addEventListener('click', function () {
+        savedOnly = !savedOnly;
+        filterSlides();
+      });
+
+      navBuildingsBtn.addEventListener('click', function () {
+        buildingsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('q')) {
+        searchInput.value = params.get('q');
+      }
+      if (params.get('dept')) {
+        var requestedDept = params.get('dept').toUpperCase();
+        var exists = deptPills.some(function (p) { return p.getAttribute('data-dept') === requestedDept; });
+        if (exists) activeDept = requestedDept;
+      }
+
+      if (window.location.hash === '#saved') {
+        savedOnly = true;
+      } else if (window.location.hash === '#buildings') {
+        setTimeout(function () {
+          buildingsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+      }
+
+      syncSaveButtons();
+      filterSlides();
+    })();
+  </script>
+</body>
+</html>

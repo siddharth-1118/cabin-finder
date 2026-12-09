@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Anitha Krishnan — SRM Faculty Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ink-navy': '#0B1530',
+            'primary': '#1F4FD8',
+            'amber': '#F5B323',
+            'amber-tint': '#FFF4D6',
+            'amber-text': '#7C5800',
+            'amber-border': '#F5D076',
+            'surface': '#F6F7FB',
+            'card-white': '#FFFFFF',
+            'text-primary': '#0E1220',
+            'text-secondary': '#5B6476',
+            'border': '#E4E7F0',
+            'success': '#12833C',
+            'surface-muted': '#EEF0F6',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-surface text-text-primary font-sans antialiased flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-card-white/95 backdrop-blur border-b border-border">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <a href="landing_onboarding.html" class="inline-flex items-center gap-2.5 text-ink-navy font-semibold text-base tracking-tight rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="w-8 h-8 rounded-lg bg-ink-navy text-white flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+        </span>
+        <span>SRM Faculty Finder</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2">
+        <a href="landing_onboarding.html" class="min-h-[44px] px-3.5 inline-flex items-center rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Home</a>
+        <a href="find_faculty_editorial_carousel.html" class="min-h-[44px] px-3.5 inline-flex items-center rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Directory</a>
+        <a href="find_faculty_editorial_carousel.html#saved" class="min-h-[44px] px-3.5 inline-flex items-center rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Saved</a>
+        <a href="find_faculty_editorial_carousel.html#buildings" class="hidden sm:inline-flex min-h-[44px] px-3.5 items-center rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Buildings</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Solid Ink Navy Banner -->
+  <div class="bg-ink-navy px-6 pt-5 pb-20 border-b border-white/10">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <a href="find_faculty_editorial_carousel.html" class="min-h-[44px] px-3.5 -ml-3.5 rounded-xl inline-flex items-center gap-2 text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Back to directory</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button id="detail-bookmark-btn" type="button" aria-label="Bookmark faculty" aria-pressed="false" class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 text-white flex items-center justify-center hover:bg-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        </button>
+        <button id="detail-share-btn" type="button" aria-label="Share faculty cabin" class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 text-white flex items-center justify-center hover:bg-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl mx-auto w-full px-6 -mt-12 pb-16">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left / Main Column -->
+      <div class="lg:col-span-8 rounded-2xl bg-card-white border border-border p-6 sm:p-8 flex flex-col gap-8">
+
+        <!-- 1. Identity Row -->
+        <section aria-label="Faculty profile" class="flex items-start gap-5">
+          <img id="faculty-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrAuWrDeYXai_Xa4scPCYIZFp9mS3m-nbJ39sjnSNL95DM2LtYjxX9OEHf-V1vDyjWI8CIjqMmuf-XHwelCU9WZAjrYecP2mqAX0vlHxpyikcZ5-3aW8r3OP1qqWYN_-oojJGypKUCXhLsyuWYBw8l-jKUyd3q7Zxeim2RCshHdN96KRwa8vb0zFsH-IsFHaPBseulRXzcFRBUX3nhvIMaXBaZmBgDmaT-pRHTSeVJi3wLy__gW98AlW" alt="Dr. Anitha Krishnan" class="w-24 h-24 rounded-xl object-cover object-top border border-border shrink-0">
+          <div class="min-w-0 flex-1 pt-1">
+            <h1 id="faculty-name" class="text-2xl sm:text-3xl font-semibold tracking-tight text-text-primary">Dr. Anitha Krishnan</h1>
+            <p id="faculty-designation" class="text-base font-medium text-text-primary mt-1">Associate Professor</p>
+            <p id="faculty-dept" class="text-sm text-text-secondary mt-0.5">Department of Computational Intelligence · CINTEL</p>
+          </div>
+        </section>
+
+        <!-- 2. The Signature Cabin Wayfinding Plate -->
+        <section aria-label="Cabin location" class="rounded-2xl bg-amber-tint border border-amber-border p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-amber-text shrink-0" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="text-xs font-semibold text-amber-text">Cabin location</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-amber-text">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span id="faculty-verified" class="text-xs text-amber-text">Last verified: Aug 2026</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 divide-x divide-amber-border">
+            <div class="pr-3">
+              <span class="text-xs text-amber-text block">Building</span>
+              <p id="faculty-building" class="text-lg sm:text-xl font-semibold text-ink-navy mt-1">Tech Park</p>
+            </div>
+            <div class="px-4">
+              <span class="text-xs text-amber-text block">Floor</span>
+              <p id="faculty-floor" class="text-lg sm:text-xl font-semibold text-ink-navy mt-1">8th Floor</p>
+            </div>
+            <div class="pl-4">
+              <span class="text-xs text-amber-text block">Cabin</span>
+              <p id="faculty-cabin" class="text-lg sm:text-xl font-semibold text-ink-navy mt-1 tabular-nums">Cabin 804</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-4 border-t border-amber-border">
+            <span class="w-2 h-2 rounded-full bg-success shrink-0"></span>
+            <span id="faculty-availability" class="text-sm text-ink-navy">Available now · Mon to Fri, 10:00 AM to 4:00 PM</span>
+          </div>
+
+          <button id="directions-toggle-btn" type="button" aria-expanded="false" class="w-full min-h-[48px] rounded-xl bg-ink-navy text-white flex items-center justify-center gap-2 text-sm font-medium hover:opacity-90 active:scale-[0.99] transition-[opacity,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-amber-tint">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span id="directions-btn-label">Show walking directions</span>
+          </button>
+
+          <div id="directions-panel" class="hidden pt-4 border-t border-amber-border">
+            <ol id="directions-list" class="flex flex-col gap-2 list-decimal list-inside text-sm text-ink-navy leading-relaxed"></ol>
+          </div>
+        </section>
+
+        <!-- 3. About Section -->
+        <section aria-label="About faculty" class="flex flex-col gap-4">
+          <h2 class="text-lg font-semibold text-text-primary">About</h2>
+          <p id="faculty-about" class="text-sm leading-relaxed text-text-secondary">
+            Faculty advisor for third-year B.Tech CINTEL students and coordinator for the Embedded Vision Lab at Tech Park. Available for project reviews and academic mentoring during office hours.
+          </p>
+          <div id="faculty-tags" class="flex flex-wrap items-center gap-2"></div>
+        </section>
+
+        <!-- 4. Research and Publications -->
+        <section aria-label="Research and publications" class="flex flex-col gap-4">
+          <h2 class="text-lg font-semibold text-text-primary">Research and publications</h2>
+          <div id="faculty-publications" class="flex flex-col gap-3"></div>
+          <button id="faculty-pub-btn" type="button" class="min-h-[40px] text-sm font-medium text-primary hover:underline w-fit text-left rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="faculty-pub-count">View all 14 publications</span>
+          </button>
+        </section>
+
+      </div>
+
+      <!-- Right Sidebar: Contact & Quick Switch -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+
+        <!-- Contact Actions -->
+        <section aria-label="Contact actions" class="rounded-2xl bg-card-white border border-border p-6 flex flex-col gap-4">
+          <h2 class="text-base font-semibold text-text-primary">Contact</h2>
+          <div class="flex flex-col gap-3">
+            <a id="faculty-call-link" href="tel:+914427417000" class="min-h-[48px] rounded-xl bg-ink-navy text-white flex items-center justify-center gap-2 text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Call office</span>
+            </a>
+            <a id="faculty-email-link" href="mailto:anitha.k@srmist.edu.in" class="min-h-[48px] rounded-xl bg-surface-muted text-text-primary border border-border flex items-center justify-center gap-2 text-sm font-medium hover:bg-border/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Send email</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Other Faculty -->
+        <section aria-label="Other faculty" class="rounded-2xl bg-card-white border border-border p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold text-text-primary">Other faculty</h2>
+            <a href="find_faculty_editorial_carousel.html" class="text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Directory</a>
+          </div>
+          <div id="other-faculty-list" class="flex flex-col gap-2"></div>
+        </section>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="detail-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 rounded-xl bg-ink-navy text-white px-4 py-2.5 text-xs font-medium border border-white/10"></div>
+
+  <script src="faculty-data.js"></script>
+  <script>
+    (function () {
+      if (!window.SRMFacultyData) return;
+
+      var params = new URLSearchParams(window.location.search);
+      var faculty = window.SRMFacultyData.getById(params.get('id'));
+
+      document.title = faculty.name + ' — SRM Faculty Finder';
+
+      var photoEl = document.getElementById('faculty-photo');
+      photoEl.src = faculty.photo;
+      photoEl.alt = faculty.name;
+
+      document.getElementById('faculty-name').textContent = faculty.name;
+      document.getElementById('faculty-designation').textContent = faculty.designation;
+      document.getElementById('faculty-dept').textContent = faculty.departmentFull;
+      document.getElementById('faculty-building').textContent = faculty.building;
+      document.getElementById('faculty-floor').textContent = faculty.floor;
+      document.getElementById('faculty-cabin').textContent = faculty.cabin;
+      document.getElementById('faculty-availability').textContent = faculty.availability;
+      document.getElementById('faculty-verified').textContent = faculty.verified;
+      document.getElementById('faculty-call-link').href = 'tel:' + faculty.phone;
+      document.getElementById('faculty-email-link').href = 'mailto:' + faculty.email;
+      document.getElementById('faculty-about').textContent = faculty.about;
+      document.getElementById('faculty-pub-count').textContent = 'View all ' + faculty.totalPublications + ' publications';
+
+      var tagsEl = document.getElementById('faculty-tags');
+      tagsEl.innerHTML = '';
+      faculty.tags.forEach(function (tag) {
+        var pill = document.createElement('span');
+        pill.className = 'inline-flex items-center rounded-lg bg-surface border border-border px-3 py-1.5 text-xs font-medium text-text-primary';
+        pill.textContent = tag;
+        tagsEl.appendChild(pill);
+      });
+
+      var pubContainer = document.getElementById('faculty-publications');
+      pubContainer.innerHTML = '';
+      faculty.publications.forEach(function (pub) {
+        var article = document.createElement('article');
+        article.className = 'rounded-xl bg-surface border border-border p-4 flex items-center gap-3.5';
+        var iconSvg = pub.icon === 'book'
+          ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>'
+          : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>';
+        article.innerHTML =
+          '<div class="w-10 h-10 rounded-lg bg-card-white border border-border flex items-center justify-center text-text-secondary shrink-0">' + iconSvg + '</div>' +
+          '<div class="min-w-0 flex-1">' +
+            '<h3 class="text-sm font-medium text-text-primary"></h3>' +
+            '<p class="text-xs text-text-secondary mt-0.5"></p>' +
+          '</div>';
+        article.querySelector('h3').textContent = pub.title;
+        article.querySelector('p').textContent = pub.venue;
+        pubContainer.appendChild(article);
+      });
+
+      var otherList = document.getElementById('other-faculty-list');
+      otherList.innerHTML = '';
+      window.SRMFacultyData.list.forEach(function (item) {
+        if (item.id === faculty.id) return;
+        var link = document.createElement('a');
+        link.href = 'faculty_detail.html?id=' + encodeURIComponent(item.id);
+        link.className = 'min-h-[48px] rounded-xl p-2.5 flex items-center gap-3 hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        link.innerHTML =
+          '<img class="w-10 h-10 rounded-lg object-cover object-top shrink-0 border border-border" alt="">' +
+          '<div class="min-w-0 flex-1">' +
+            '<p class="text-sm font-medium text-text-primary truncate"></p>' +
+            '<p class="text-xs text-text-secondary truncate tabular-nums"></p>' +
+          '</div>';
+        var img = link.querySelector('img');
+        img.src = item.photo;
+        img.alt = item.name;
+        var ps = link.querySelectorAll('p');
+        ps[0].textContent = item.name;
+        ps[1].textContent = item.building + ' · ' + item.cabin;
+        otherList.appendChild(link);
+      });
+
+      var directionsList = document.getElementById('directions-list');
+      directionsList.innerHTML = '';
+      faculty.directions.forEach(function (step) {
+        var li = document.createElement('li');
+        li.textContent = step;
+        directionsList.appendChild(li);
+      });
+
+      var directionsToggleBtn = document.getElementById('directions-toggle-btn');
+      var directionsPanel = document.getElementById('directions-panel');
+      var directionsLabel = document.getElementById('directions-btn-label');
+      directionsToggleBtn.addEventListener('click', function () {
+        var isHidden = directionsPanel.classList.contains('hidden');
+        directionsPanel.classList.toggle('hidden');
+        directionsToggleBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        directionsLabel.textContent = isHidden ? 'Hide walking directions' : 'Show walking directions';
+      });
+
+      var toastEl = document.getElementById('detail-toast');
+      var toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 2200);
+      }
+
+      var bookmarkBtn = document.getElementById('detail-bookmark-btn');
+      function syncBookmarkBtn() {
+        var saved = window.SRMFacultyData.isSaved(faculty.id);
+        var svg = bookmarkBtn.querySelector('svg');
+        bookmarkBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+        if (saved) {
+          bookmarkBtn.classList.remove('bg-white/10', 'text-white', 'border-white/15');
+          bookmarkBtn.classList.add('bg-amber', 'text-ink-navy', 'border-amber');
+          if (svg) svg.setAttribute('fill', 'currentColor');
+        } else {
+          bookmarkBtn.classList.remove('bg-amber', 'text-ink-navy', 'border-amber');
+          bookmarkBtn.classList.add('bg-white/10', 'text-white', 'border-white/15');
+          if (svg) svg.setAttribute('fill', 'none');
+        }
+      }
+      syncBookmarkBtn();
+
+      bookmarkBtn.addEventListener('click', function () {
+        var nowSaved = window.SRMFacultyData.toggleSaved(faculty.id);
+        syncBookmarkBtn();
+        showToast(nowSaved ? 'Saved ' + faculty.shortName : 'Removed from saved');
+      });
+
+      document.getElementById('faculty-pub-btn').addEventListener('click', function () {
+        showToast('Showing featured 2 of ' + faculty.totalPublications + ' publications');
+      });
+
+      document.getElementById('detail-share-btn').addEventListener('click', function () {
+        var shareText = faculty.name + ' — ' + faculty.building + ', ' + faculty.floor + ', ' + faculty.cabin;
+        if (navigator.share) {
+          navigator.share({ title: faculty.name, text: shareText, url: window.location.href }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText + ' (' + window.location.href + ')').then(function () {
+            showToast('Cabin details copied');
+          }).catch(function () {
+            showToast(shareText);
+          });
+        } else {
+          showToast(shareText);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
