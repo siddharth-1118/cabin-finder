@@ -15,21 +15,37 @@ import {
 import Navbar from '../components/common/Navbar';
 import FacultyAvatar from '../components/common/FacultyAvatar';
 import { FACULTY_LIST, getFacultyById } from '../data/facultyData';
+import { fetchFacultyDetail, reportCabinStatus } from '../utils/api';
 import { isSaved, toggleSaved } from '../utils/storage';
 
 export default function FacultyDetailPage() {
   const { id } = useParams();
-  const faculty = getFacultyById(id);
+  const [faculty, setFaculty] = useState(() => getFacultyById(id));
+  const [verifying, setVerifying] = useState(false);
 
   const [saved, setSaved] = useState(() => isSaved(faculty.id));
   const [showDirections, setShowDirections] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
 
   useEffect(() => {
-    setSaved(isSaved(faculty.id));
+    let active = true;
+    const local = getFacultyById(id);
+    setFaculty(local);
+    setSaved(isSaved(local.id));
     setShowDirections(false);
-    document.title = `${faculty.name} — SRM Faculty Finder`;
-  }, [faculty.id, faculty.name]);
+    document.title = `${local.name} — SRM Faculty Finder`;
+
+    fetchFacultyDetail(id).then((data) => {
+      if (active && data?.faculty) {
+        setFaculty(data.faculty);
+        document.title = `${data.faculty.name} — SRM Faculty Finder`;
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   useEffect(() => {
     if (!toastMsg) return;
@@ -41,6 +57,19 @@ export default function FacultyDetailPage() {
     const nowSaved = toggleSaved(faculty.id);
     setSaved(nowSaved);
     setToastMsg(nowSaved ? `Saved ${faculty.shortName}` : 'Removed from saved');
+  };
+
+  const handleVerifyCabin = async () => {
+    if (verifying) return;
+    setVerifying(true);
+    try {
+      await reportCabinStatus(faculty.id, 'verified');
+      setToastMsg('Cabin location verified');
+    } catch {
+      setToastMsg('Could not reach server');
+    } finally {
+      setVerifying(false);
+    }
   };
 
   const handleShare = () => {
@@ -140,9 +169,17 @@ export default function FacultyDetailPage() {
                   <MapPin className="w-4 h-4 text-amber-text shrink-0" aria-hidden="true" />
                   <span className="text-xs font-semibold text-amber-text">Cabin location</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-amber-text">
+                <div className="flex items-center gap-2 text-amber-text">
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span className="text-xs text-amber-text">{faculty.verified}</span>
+                  <button
+                    type="button"
+                    onClick={handleVerifyCabin}
+                    disabled={verifying}
+                    className="ml-1 px-2 py-0.5 rounded-md bg-amber-border/50 hover:bg-amber-border text-ink-navy text-[11px] font-medium transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {verifying ? 'Saving...' : 'Confirm'}
+                  </button>
                 </div>
               </div>
 

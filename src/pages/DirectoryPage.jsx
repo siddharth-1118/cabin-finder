@@ -12,6 +12,7 @@ import {
 import Navbar from '../components/common/Navbar';
 import FacultyAvatar from '../components/common/FacultyAvatar';
 import { BUILDINGS, DEPARTMENTS, FACULTY_LIST } from '../data/facultyData';
+import { fetchFacultyList } from '../utils/api';
 import { getSavedIds, toggleSaved } from '../utils/storage';
 
 const QUICK_BLOCKS = [
@@ -36,8 +37,19 @@ export default function DirectoryPage() {
     return DEPARTMENTS.includes(dept) ? dept : 'ALL';
   });
   const [activeBuilding, setActiveBuilding] = useState(null);
+  const [facultyList, setFacultyList] = useState(FACULTY_LIST);
   const [savedOnly, setSavedOnly] = useState(() => location.hash === '#saved');
   const [savedIds, setSavedIds] = useState(() => getSavedIds());
+
+  useEffect(() => {
+    let active = true;
+    fetchFacultyList().then((items) => {
+      if (active) setFacultyList(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const nextQ = params.get('q') || '';
@@ -58,7 +70,7 @@ export default function DirectoryPage() {
 
   const filteredFaculty = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return FACULTY_LIST.filter((faculty) => {
+    return facultyList.filter((faculty) => {
       const matchesDept = activeDept === 'ALL' || faculty.department === activeDept;
       const matchesBuilding = !activeBuilding || faculty.building === activeBuilding;
       const matchesSaved = !savedOnly || savedIds.includes(faculty.id);
@@ -78,15 +90,15 @@ export default function DirectoryPage() {
         matchesQuery
       );
     });
-  }, [activeDept, activeBuilding, savedOnly, savedIds, query]);
+  }, [facultyList, activeDept, activeBuilding, savedOnly, savedIds, query]);
 
   const buildingCounts = useMemo(() => {
     const counts = {};
-    FACULTY_LIST.forEach((f) => {
+    facultyList.forEach((f) => {
       counts[f.building] = (counts[f.building] || 0) + 1;
     });
     return counts;
-  }, []);
+  }, [facultyList]);
 
   const hasActiveFilter =
     activeDept !== 'ALL' ||
