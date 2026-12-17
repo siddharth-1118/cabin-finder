@@ -36,6 +36,14 @@
     linear-gradient(180deg, #7ec8ff 0%, #aee0ff 34%, #daf0ff 68%, #f8fcff 100%);
 }
 
+/* Soft sky-to-white atmospheric background for Directory & Detail pages */
+.directory-gradient {
+  background-color: #f7fbff;
+  background-image:
+    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(126, 200, 255, 0.45) 0%, rgba(190, 230, 255, 0.25) 45%, transparent 78%),
+    linear-gradient(180deg, #d8efff 0%, #eef7ff 280px, #f7fbff 540px, #ffffff 100%);
+}
+
 @keyframes driftLeft {
   0% {
     transform: translateX(0);

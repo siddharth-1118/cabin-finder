@@ -24,7 +24,7 @@ export default function Navbar({
       : 'sticky top-0 z-30 bg-card-white/95 backdrop-blur border-b border-border';
 
   const containerClasses = isSky
-    ? 'max-w-4xl mx-auto px-4 sm:px-5 h-14 rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-[0_8px_28px_-8px_rgba(15,60,150,0.14)] flex items-center justify-between gap-4'
+    ? 'max-w-6xl mx-auto px-4 sm:px-5 h-14 sm:h-15 rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-[0_10px_30px_-8px_rgba(15,60,150,0.14)] flex items-center justify-between gap-4'
     : 'max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4';
 
   const brandTextClass = isDark ? 'text-white' : 'text-ink-navy';
@@ -76,8 +76,8 @@ export default function Navbar({
 
         {/* Desktop & Tablet Nav */}
         <nav aria-label="Primary navigation" className="hidden sm:flex items-center gap-1 sm:gap-2">
-          {!isDark && !isSky && (
-            <Link to="/" className={linkClass(location.pathname === '/')}>
+          {location.pathname !== '/' && (
+            <Link to="/" className={linkClass(false)}>
               Home
             </Link>
           )}
@@ -109,7 +109,15 @@ export default function Navbar({
             >
               <span>Saved</span>
               {savedCount > 0 && (
-                <span className="min-w-[20px] h-5 px-1.5 rounded-md bg-amber-tint text-amber-text text-xs font-semibold inline-flex items-center justify-center tabular-nums">
+                <span
+                  className={`min-w-[20px] h-5 px-1.5 rounded-md text-xs font-semibold inline-flex items-center justify-center tabular-nums ${
+                    savedActive
+                      ? 'bg-white/20 text-white'
+                      : isSky
+                        ? 'bg-sky-100 text-primary'
+                        : 'bg-amber-tint text-amber-text'
+                  }`}
+                >
                   {savedCount}
                 </span>
               )}
@@ -159,8 +167,8 @@ export default function Navbar({
                 : 'border-t border-border bg-card-white'
           }`}
         >
-          {!isDark && !isSky && (
-            <Link to="/" onClick={closeMenu} className={linkClass(location.pathname === '/')}>
+          {location.pathname !== '/' && (
+            <Link to="/" onClick={closeMenu} className={`${linkClass(false)} w-full justify-start`}>
               Home
             </Link>
           )}
@@ -197,7 +205,15 @@ export default function Navbar({
             >
               <span>Saved</span>
               {savedCount > 0 && (
-                <span className="min-w-[20px] h-5 px-1.5 rounded-md bg-amber-tint text-amber-text text-xs font-semibold inline-flex items-center justify-center tabular-nums">
+                <span
+                  className={`min-w-[20px] h-5 px-1.5 rounded-md text-xs font-semibold inline-flex items-center justify-center tabular-nums ${
+                    savedActive
+                      ? 'bg-white/20 text-white'
+                      : isSky
+                        ? 'bg-sky-100 text-primary'
+                        : 'bg-amber-tint text-amber-text'
+                  }`}
+                >
                   {savedCount}
                 </span>
               )}
