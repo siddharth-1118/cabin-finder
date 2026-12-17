@@ -58,15 +58,15 @@ export default function FacultyDetailPage() {
   };
 
   return (
-    <div className="min-h-screen bg-surface text-text-primary flex flex-col">
-      <Navbar variant="light" />
+    <div className="min-h-screen directory-gradient text-text-primary flex flex-col overflow-x-hidden">
+      <Navbar variant="sky" />
 
-      {/* Solid Ink Navy Banner */}
-      <div className="bg-ink-navy px-4 sm:px-6 pt-5 pb-20 border-b border-white/10">
+      {/* Sky-Blue Banner */}
+      <div className="px-4 sm:px-6 pt-5 pb-18">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
           <Link
             to="/directory"
-            className="min-h-[44px] px-3.5 -ml-3.5 rounded-xl inline-flex items-center gap-2 text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+            className="min-h-[44px] px-3.5 -ml-1 rounded-xl inline-flex items-center gap-2 text-sm font-medium text-ink-navy bg-white/80 border border-white hover:bg-white transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <ChevronLeft className="w-[18px] h-[18px]" aria-hidden="true" />
             <span>Back to directory</span>
@@ -78,10 +78,10 @@ export default function FacultyDetailPage() {
               onClick={handleBookmark}
               aria-label="Bookmark faculty"
               aria-pressed={saved}
-              className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber ${
+              className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                 saved
-                  ? 'bg-amber text-ink-navy border-amber'
-                  : 'bg-white/10 border-white/15 text-white hover:bg-white/20'
+                  ? 'bg-primary text-white border-primary'
+                  : 'bg-white/85 border-white text-ink-navy hover:bg-white'
               }`}
             >
               <Bookmark
@@ -94,7 +94,7 @@ export default function FacultyDetailPage() {
               type="button"
               onClick={handleShare}
               aria-label="Share faculty cabin"
-              className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 text-white flex items-center justify-center hover:bg-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+              className="w-11 h-11 rounded-xl bg-white/85 border border-white text-ink-navy flex items-center justify-center hover:bg-white transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Share2 className="w-[18px] h-[18px]" aria-hidden="true" />
             </button>
